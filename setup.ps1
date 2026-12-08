@@ -4,7 +4,8 @@
     Detects mounted Kindle over USB, installs latest KOReader release, and copies e-ink dashboard.
 #>
 param(
-    [switch]$SkipKOReader
+    [switch]$SkipKOReader,
+    [string]$AppPath
 )
 
 $ErrorActionPreference = "Stop"
@@ -55,16 +56,16 @@ if (-not $SkipKOReader) {
     }
 }
 
-$dashSrc = Join-Path $PSScriptRoot "dashboard\index.html"
-$dashDestDir = Join-Path $kindleRoot "documents\dashboard"
-if (Test-Path $dashSrc) {
-    New-Item -ItemType Directory -Path $dashDestDir -Force | Out-Null
-    Copy-Item -Path $dashSrc -Destination (Join-Path $dashDestDir "index.html") -Force
-    Write-Host "[OK] E-Ink Dashboard copied to $dashDestDir\index.html" -ForegroundColor Green
+$appSrc = if ($AppPath -and (Test-Path $AppPath)) { $AppPath } else { Join-Path $PSScriptRoot "template\index.html" }
+$appDestDir = Join-Path $kindleRoot "documents\custom-app"
+if (Test-Path $appSrc) {
+    New-Item -ItemType Directory -Path $appDestDir -Force | Out-Null
+    Copy-Item -Path $appSrc -Destination (Join-Path $appDestDir "index.html") -Force
+    Write-Host "[OK] App copied to $appDestDir\index.html" -ForegroundColor Green
 }
 
 Write-Host ""
 Write-Host "Next steps on your Kindle:" -ForegroundColor Yellow
 Write-Host "  1. Safely eject Kindle from Windows."
 Write-Host "  2. Keep Airplane Mode ON until OTA blocker is active."
-Write-Host "  3. Open KUAL -> KOReader (or load dashboard/index.html in browser)."
+Write-Host "  3. Open KUAL -> KOReader (or load documents/custom-app/index.html in browser)."

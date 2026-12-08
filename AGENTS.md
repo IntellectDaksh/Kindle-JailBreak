@@ -8,7 +8,7 @@ This file gives any AI coding/assistant agent **everything required to execute, 
 1. **Zero-click USB jailbreak is impossible on Kindle.**
    - Amazon requires on-device interaction: enabling Airplane Mode, checking firmware, triggering the firmware-specific exploit on-screen (Silk browser, Store/sandbox, or ad interaction), and running `Update Your Kindle` for the hotfix.
    - Do **not** claim `kindle-setup.exe`, `setup.ps1`, or `setup.sh` performs the exploit itself. They automate **post-jailbreak USB staging** (detecting the Kindle drive, installing KOReader, and deploying the e-ink dashboard).
-2. **Never delete or overwrite `<KindleRoot>/documents/` user books.** Only write into `<KindleRoot>/documents/dashboard/` and KOReader's own directories (`koreader/`, `extensions/`).
+2. **Never delete or overwrite `<KindleRoot>/documents/` user books.** Only write into `<KindleRoot>/documents/custom-app/` and KOReader's own directories (`koreader/`, `extensions/`).
 
 ---
 
@@ -42,8 +42,8 @@ Target layout after running the USB auto-stager:
 <KindleRoot>/
 ├── documents/
 │   ├── <existing user books untouched>
-│   └── dashboard/
-│       └── index.html          # Monochrome e-ink desk dashboard
+│   └── custom-app/
+│       └── index.html          # Starter template or user's own e-ink app
 ├── extensions/                 # KUAL extensions (from KOReader zip)
 ├── koreader/                   # KOReader runtime (from KOReader zip)
 └── system/                     # Existing Kindle system directory
@@ -80,4 +80,15 @@ No external SDK or NuGet packages needed. Built-in .NET Framework 4.x compiler:
 # 2. Test against a mock Kindle folder without touching real hardware
 mkdir .\tmp-kindle\documents, .\tmp-kindle\system -Force
 .\kindle-setup.exe --target .\tmp-kindle --skip-koreader
+
+# 3. Deploy a user's own custom HTML app
+.\kindle-setup.exe --app .\my-widget\index.html --skip-koreader
 ```
+
+---
+
+## 6. Generating a Custom E-Ink App for a User
+When asked to build a dashboard/widget for the user's Kindle:
+- Output a single self-contained `index.html` (no build tools or external CDN dependencies required for offline use).
+- Use pure `#000000` / `#ffffff` high-contrast styling, `>= 60000ms` refresh intervals (prevents e-ink ghosting), and ES5-compatible JS.
+- Deploy via `kindle-setup.exe --app <path/to/index.html>` or `.\setup.ps1 -AppPath <path/to/index.html>`.

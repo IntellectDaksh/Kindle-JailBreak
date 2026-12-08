@@ -10,13 +10,14 @@ namespace KindleSetup
     class Program
     {
         private const string KoreaderApi = "https://api.github.com/repos/koreader/koreader/releases/latest";
-        private const string DashboardRawUrl = "https://raw.githubusercontent.com/IntellectDaksh/kindle-jailbreak-guide/main/dashboard/index.html";
+        private const string TemplateRawUrl = "https://raw.githubusercontent.com/IntellectDaksh/kindle-jailbreak-guide/main/template/index.html";
 
         static int Main(string[] args)
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             bool skipKoreader = false;
             string customTarget = null;
+            string customAppPath = null;
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -27,6 +28,7 @@ namespace KindleSetup
                 }
                 if (args[i] == "--skip-koreader") skipKoreader = true;
                 if (args[i] == "--target" && i + 1 < args.Length) customTarget = args[++i];
+                if (args[i] == "--app" && i + 1 < args.Length) customAppPath = args[++i];
             }
 
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -61,13 +63,13 @@ namespace KindleSetup
                 }
             }
 
-            InstallDashboard(kindleRoot);
+            InstallCustomApp(kindleRoot, customAppPath);
 
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("\nNext steps on your Kindle:");
             Console.WriteLine("  1. Safely eject Kindle from Windows.");
             Console.WriteLine("  2. Keep Airplane Mode ON until OTA update blocker is enabled.");
-            Console.WriteLine("  3. Open KUAL -> KOReader (or load documents/dashboard/index.html).");
+            Console.WriteLine("  3. Open KUAL -> KOReader (or load documents/custom-app/index.html).");
             Console.ResetColor();
 
             if (customTarget == null)
@@ -80,7 +82,7 @@ namespace KindleSetup
 
         static void PrintHelp()
         {
-            Console.WriteLine("Usage: kindle-setup.exe [--skip-koreader] [--target <path>] [--help]");
+            Console.WriteLine("Usage: kindle-setup.exe [--skip-koreader] [--app <path/to/index.html>] [--target <path>] [--help]");
         }
 
         static string WaitForKindleDrive()
@@ -148,18 +150,27 @@ namespace KindleSetup
             }
         }
 
-        static void InstallDashboard(string kindleRoot)
+        static void InstallCustomApp(string kindleRoot, string customAppPath)
         {
-            string dashDir = Path.Combine(kindleRoot, "documents", "dashboard");
-            Directory.CreateDirectory(dashDir);
-            string destFile = Path.Combine(dashDir, "index.html");
+            string appDir = Path.Combine(kindleRoot, "documents", "custom-app");
+            Directory.CreateDirectory(appDir);
+            string destFile = Path.Combine(appDir, "index.html");
 
-            string localDash = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dashboard", "index.html");
-            if (File.Exists(localDash))
+            if (!string.IsNullOrEmpty(customAppPath) && File.Exists(customAppPath))
             {
-                File.Copy(localDash, destFile, true);
+                File.Copy(customAppPath, destFile, true);
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("[OK] Local E-Ink Dashboard copied to " + destFile);
+                Console.WriteLine("[OK] Custom app copied to " + destFile);
+                Console.ResetColor();
+                return;
+            }
+
+            string localTemplate = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "template", "index.html");
+            if (File.Exists(localTemplate))
+            {
+                File.Copy(localTemplate, destFile, true);
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("[OK] Starter E-Ink template copied to " + destFile);
                 Console.ResetColor();
                 return;
             }
@@ -169,15 +180,15 @@ namespace KindleSetup
                 using (var wc = new WebClient())
                 {
                     wc.Headers.Add("User-Agent", "kindle-jailbreak-guide");
-                    wc.DownloadFile(DashboardRawUrl, destFile);
+                    wc.DownloadFile(TemplateRawUrl, destFile);
                 }
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("[OK] E-Ink Dashboard installed to " + destFile);
+                Console.WriteLine("[OK] Starter E-Ink template installed to " + destFile);
                 Console.ResetColor();
             }
             catch
             {
-                Console.WriteLine("[WARN] Could not download dashboard/index.html. Copy dashboard/index.html manually.");
+                Console.WriteLine("[WARN] Could not download template/index.html. Copy your own HTML app manually.");
             }
         }
     }

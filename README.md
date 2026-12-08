@@ -35,10 +35,10 @@ Turn your Kindle from a locked-down e-reader into a zero-glare **e-ink personal 
               ├─► Auto-detects Kindle drive (documents/ + system/)
               ├─► Downloads latest KOReader Kindle release
               ├─► Extracts KOReader without touching your books
-              └─► Installs monochrome E-Ink Desk Dashboard
+              └─► Installs starter E-Ink App Template (or your own --app)
               │
               ▼
-[5. EJECT & LAUNCH] ──► KUAL -> KOReader  OR  documents/dashboard/index.html
+[5. EJECT & LAUNCH] ──► KUAL -> KOReader  OR  documents/custom-app/index.html
 ```
 
 > **Why Step 2–3 happen on the Kindle screen:** Amazon does not allow zero-click USB jailbreaks. Once you finish the 5-minute on-device exploit + hotfix, plug in USB and `kindle-setup.exe` automates everything else.
@@ -57,8 +57,8 @@ kindle-jailbreak-guide/
 │   └── KindleSetup.cs         # Source code for kindle-setup.exe (.NET 4.x)
 ├── setup.ps1                  # Windows PowerShell USB auto-stager
 ├── setup.sh                   # macOS / Linux USB auto-stager
-└── dashboard/
-    └── index.html             # Monochrome e-ink desk dashboard (clock + tasks)
+└── template/
+    └── index.html             # Blank monochrome e-ink starter template
 ```
 
 ### Kindle USB Drive Layout (After Running Auto-Stager)
@@ -66,8 +66,8 @@ kindle-jailbreak-guide/
 <Kindle USB Drive>/
 ├── documents/
 │   ├── <your existing books>  # Untouched
-│   └── dashboard/
-│       └── index.html         # E-Ink Desk Dashboard
+│   └── custom-app/
+│       └── index.html         # Starter template or your custom app
 ├── extensions/                # KUAL extensions (from KOReader)
 ├── koreader/                  # KOReader runtime
 └── system/                    # Kindle system directory
@@ -101,9 +101,20 @@ Plug your Kindle into your PC with a **data USB cable**, then pick your method:
   chmod +x setup.sh && ./setup.sh
   ```
 
-### 4. Launch Desk Dashboard
-- **Offline Monochrome Dashboard:** Open `documents/dashboard/index.html` in the Kindle browser (or via KUAL) for a zero-glare clock, date, and persistent daily focus list.
-- **Connected Widgets:** Pair with **[ReKindle](https://rekindle.ink)** or **Home Assistant** (`hass-lovelace-kindle-screensaver`).
+### 4. Build & Link Your Own E-Ink App
+This repo intentionally ships a neutral [`template/index.html`](template/index.html) starter — **not** a locked-in personal dashboard — so you can build whatever you want:
+
+1. **Copy & edit [`template/index.html`](template/index.html)** (or ask your AI coding agent using `AGENTS.md` to generate one for your exact use case: Pomodoro timer, weather station, habit tracker, Notion/API reader, etc.).
+2. **Follow E-Ink rules:** pure `#000`/`#fff` contrast, zero CSS animations, and `>= 60s` refresh intervals to prevent screen ghosting.
+3. **Link it to your Kindle over USB in one command:**
+   ```powershell
+   # Windows (.exe)
+   .\kindle-setup.exe --app .\my-custom-app\index.html --skip-koreader
+
+   # Windows (PowerShell)
+   .\setup.ps1 -AppPath .\my-custom-app\index.html -SkipKOReader
+   ```
+4. **Or connect existing web dashboards:** **[ReKindle](https://rekindle.ink)** or **Home Assistant** (`hass-lovelace-kindle-screensaver`).
 
 ---
 

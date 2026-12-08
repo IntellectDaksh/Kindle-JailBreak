@@ -60,14 +60,15 @@ if [[ "${1:-}" != "--skip-koreader" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [[ -f "$SCRIPT_DIR/dashboard/index.html" ]]; then
-  mkdir -p "$KINDLE_ROOT/documents/dashboard"
-  cp "$SCRIPT_DIR/dashboard/index.html" "$KINDLE_ROOT/documents/dashboard/index.html"
-  echo "[OK] E-Ink Dashboard copied to $KINDLE_ROOT/documents/dashboard/index.html"
+APP_SRC="${2:-$SCRIPT_DIR/template/index.html}"
+if [[ -f "$APP_SRC" ]]; then
+  mkdir -p "$KINDLE_ROOT/documents/custom-app"
+  cp "$APP_SRC" "$KINDLE_ROOT/documents/custom-app/index.html"
+  echo "[OK] App copied to $KINDLE_ROOT/documents/custom-app/index.html"
 fi
 
 echo ""
 echo "Next steps on your Kindle:"
 echo "  1. Safely eject Kindle."
 echo "  2. Keep Airplane Mode ON until OTA blocker is active."
-echo "  3. Open KUAL -> KOReader (or load documents/dashboard/index.html)."
+echo "  3. Open KUAL -> KOReader (or load documents/custom-app/index.html)."

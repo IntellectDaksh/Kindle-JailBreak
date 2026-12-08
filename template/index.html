@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ink App Template</title>
+  <style>
+    /* E-ink rule: pure black (#000) and white (#fff) only, no animations */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px;
+      line-height: 1.4;
+    }
+    .header {
+      border-bottom: 3px solid #000;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .title { font-size: 36px; font-weight: bold; }
+    .meta { font-family: monospace; font-size: 18px; }
+    .card {
+      border: 2px solid #000;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-family: sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+    }
+    .footer {
+      margin-top: 28px;
+      font-family: monospace;
+      font-size: 12px;
+      border-top: 1px solid #000;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">YOUR APP TITLE</div>
+    <div class="meta" id="clock">00:00</div>
+  </div>
+
+  <div class="card">
+    <h2>Module 1 — Replace With Your Widget</h2>
+    <p>Edit <code>template/index.html</code> to render notes, calendar, weather API, or local metrics.</p>
+  </div>
+
+  <div class="card">
+    <h2>Module 2 — E-Ink Guidelines</h2>
+    <p>Refresh >= 60s, avoid CSS transitions, and stick to high-contrast monochrome.</p>
+  </div>
+
+  <div class="footer">CUSTOM E-INK TEMPLATE // EDIT &amp; DEPLOY VIA USB</div>
+
+  <script>
+    function updateClock() {
+      var d = new Date();
+      var h = String(d.getHours()).padStart(2, '0');
+      var m = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = h + ':' + m;
+    }
+    updateClock();
+    setInterval(updateClock, 60000); // 60s interval prevents e-ink ghosting
+  </script>
+</body>
+</html>
