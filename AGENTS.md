@@ -37,13 +37,13 @@ A mounted Kindle USB volume is identified by the simultaneous presence of:
 - `<Root>/documents/`
 - `<Root>/system/`
 
-Target layout after running the USB auto-stager:
+Target layout after running the USB auto-stager (`<KindleRoot>` on PC == `/mnt/us/` on Kindle):
 ```text
-<KindleRoot>/
+<KindleRoot>/                   # Mounted at /mnt/us/ inside Kindle OS
 ├── documents/
 │   ├── <existing user books untouched>
 │   └── custom-app/
-│       └── index.html          # Starter template or user's own e-ink app
+│       └── index.html          # Open via file:///mnt/us/documents/custom-app/index.html
 ├── extensions/                 # KUAL extensions (from KOReader zip)
 ├── koreader/                   # KOReader runtime (from KOReader zip)
 └── system/                     # Existing Kindle system directory
