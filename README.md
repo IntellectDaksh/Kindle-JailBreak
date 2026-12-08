@@ -1,5 +1,8 @@
 # Kindle Jailbreak & E-Ink Desk Dashboard Setup
 
+![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-black.svg)
+
 Turn your Kindle from a locked-down e-reader into a zero-glare **e-ink personal desk dashboard** + **KOReader** powerhouse.
 
 > **Important Note on USB Automation:**
