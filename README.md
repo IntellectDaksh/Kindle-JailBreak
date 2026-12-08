@@ -1,13 +1,13 @@
-# Kindle Jailbreak & E-Ink Desk Dashboard
+# Kindle - JailBreak
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20%7C%20Linux-black.svg)
-![Release](https://img.shields.io/github/v/release/IntellectDaksh/kindle-jailbreak-guide?color=black)
+![Release](https://img.shields.io/github/v/release/IntellectDaksh/Kindle---JailBreak?color=black)
 
 Turn your Kindle from a locked-down e-reader into a zero-glare **e-ink personal desk dashboard** + **KOReader** powerhouse.
 
 ### ⬇️ Download Windows Auto-Stager (`.exe`)
-**[Download `kindle-setup.exe` (Latest Release)](https://github.com/IntellectDaksh/kindle-jailbreak-guide/releases/latest/download/kindle-setup.exe)**
+**[Download `kindle-setup.exe` (Latest Release)](https://github.com/IntellectDaksh/Kindle---JailBreak/releases/latest/download/kindle-setup.exe)**
 
 > **Using an AI Agent?** Give your agent this repo — [`AGENTS.md`](AGENTS.md) contains the complete self-contained spec, firmware matrix, API endpoints, and build commands so it needs **zero web searches**.
 
@@ -49,7 +49,7 @@ Turn your Kindle from a locked-down e-reader into a zero-glare **e-ink personal 
 
 ### Repository Layout
 ```text
-kindle-jailbreak-guide/
+Kindle---JailBreak/
 ├── README.md                  # Visual guide & setup instructions
 ├── AGENTS.md                  # Self-contained AI agent execution runbook
 ├── LICENSE                    # MIT License
@@ -91,7 +91,7 @@ Follow the matching guide at **[kindlemodding.org](https://kindlemodding.org)** 
 Plug your Kindle into your PC with a **data USB cable**, then pick your method:
 
 - **Windows (Recommended — No coding needed):**
-  Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/kindle-jailbreak-guide/releases/latest/download/kindle-setup.exe)** — it waits for your Kindle, downloads the latest KOReader, and installs the dashboard automatically.
+  Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/Kindle---JailBreak/releases/latest/download/kindle-setup.exe)** — it waits for your Kindle, downloads the latest KOReader, and installs the template automatically.
 - **Windows (PowerShell):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\setup.ps1
