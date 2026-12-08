@@ -1,151 +1,151 @@
-# Kindle - JailBreak
+<div align="center">
 
-![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
-![Platform](https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20%7C%20Linux-black.svg)
-![Release](https://img.shields.io/github/v/release/IntellectDaksh/Kindle-JailBreak?color=black)
+# Kindle — JailBreak
 
-Complete guide + USB auto-stager to unlock your Kindle, install **KOReader**, and run your own **zero-glare e-ink web app / desk dashboard**.
+**Unlock your Kindle, install KOReader, and run your own zero-glare e-ink web apps.**
 
-### ⬇️ Download Windows Auto-Stager (`.exe`)
-**[Download `kindle-setup.exe` (Latest Release)](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)**
+[![Download kindle-setup.exe](https://img.shields.io/badge/Download-kindle--setup.exe-ffffff?style=for-the-badge&logo=windows&logoColor=000000)](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)
+[![Release](https://img.shields.io/github/v/release/IntellectDaksh/Kindle-JailBreak?style=for-the-badge&color=111111&labelColor=222222)](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=for-the-badge&labelColor=222222)](LICENSE)
+[![Instagram @uideasofficial](https://img.shields.io/badge/uideas-@uideasofficial-111111?style=for-the-badge&logo=instagram&logoColor=ffffff&labelColor=222222)](https://www.instagram.com/uideasofficial/)
 
-> **Using an AI Agent?** Point your agent to [`AGENTS.md`](AGENTS.md) — it contains the full self-contained spec, exact `/mnt/us/` paths, firmware matrix, and build commands with **zero web search required**.
+[Architecture](#how-it-works) · [Firmware Matrix](#1-pre-flight--firmware-check) · [USB Auto-Stager](#4-run-the-usb-auto-stager) · [Build Your App](#6-build--link-your-own-e-ink-app) · [AI Agent Spec](AGENTS.md)
+
+</div>
 
 ---
 
-## How It All Works (Visual Flow)
+> [!TIP]
+> **Using an AI Agent?** Point it directly to [`AGENTS.md`](AGENTS.md) — self-contained spec with exact `/mnt/us/` paths, firmware matrix, GitHub API endpoints, and build commands. **Zero web searches required.**
 
-```text
-[PHASE 1: LOCK UPDATES]   Airplane Mode ON -> Check Firmware (Device Info)
-                                  │
-[PHASE 2: JAILBREAK]      Run firmware exploit (Sanctuary / AdBreak / WinterBreak)
-                          -> Install Hotfix ("Update Your Kindle")
-                                  │
-[PHASE 3: LAUNCHERS]      Copy MRPI + KUAL -> Type ";log mrpi" in Kindle search bar
-                                  │
-[PHASE 4: USB AUTO-STAGE] Plug USB into PC -> Run kindle-setup.exe (or setup.ps1/sh)
-                          ├─► Detects Kindle USB drive (documents/ + system/)
-                          ├─► Downloads & installs latest KOReader
-                          └─► Installs template/index.html (or your --app)
-                                  │
-[PHASE 5: LAUNCH ON KINDLE]
-  • Reader:  Open KUAL -> KOReader
-  • Web App: Open Kindle Browser -> file:///mnt/us/documents/custom-app/index.html
+> [!WARNING]
+> **Turn Airplane Mode ON before anything else.** Amazon silently pushes OTA updates (`5.18.6+` / `5.19+`) that patch jailbreak exploits.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["1. Airplane Mode ON<br/>Check Firmware"] --> B["2. On-Device Exploit<br/>Sanctuary / AdBreak / WinterBreak"]
+    B --> C["3. Hotfix + KUAL + MRPI<br/>;log mrpi"]
+    C --> D["4. Plug USB into PC<br/>Run kindle-setup.exe"]
+    D --> E["5. Launch on Kindle<br/>KOReader or Custom App"]
 ```
 
-> **Honest Note:** Amazon does not allow zero-click USB jailbreaks. Phases 1–3 must be tapped on the Kindle screen; Phase 4 (`kindle-setup.exe`) automates everything over USB once your Kindle is jailbroken.
+> [!NOTE]
+> Amazon does not allow zero-click USB jailbreaks. **Steps 1–3** are tapped on the Kindle screen; **Step 4** (`kindle-setup.exe`) automates everything over USB once jailbroken.
 
 ---
 
-## Phase 1: Pre-Flight (Do This First)
+## 1. Pre-Flight & Firmware Check
 
-1. **Turn Airplane Mode ON** immediately (Settings → Airplane Mode). Amazon silently pushes OTA updates (`5.18.6+` / `5.19+`) that patch exploits.
-2. **Check your Firmware Version:**
-   `Settings` → `Device Options` → `Device Info` → `Firmware Version`.
+Open **Settings → Device Options → Device Info → Firmware Version** on your Kindle:
 
-| Your Firmware | Exploit to Use | How It Runs |
-| --- | --- | --- |
-| `5.16.4 – 5.18.3` | **Sanctuary** | Runs directly in Kindle's built-in Silk browser (no PC needed for exploit) |
-| `5.18.1 – 5.18.5.0.1` | **AdBreak** | Uses lockscreen ads on ad-supported Kindles |
-| Older supported FW | **WinterBreak** | Copies exploit files over USB |
-| `5.18.6+` / `5.19+` / `5.20+` | **Patched** | Keep Airplane Mode ON and wait for community exploit |
+| Firmware Version | Exploit | How It Runs |
+| :--- | :--- | :--- |
+| `5.16.4 – 5.18.3` | **Sanctuary** | Silk browser exploit on Kindle (no PC needed) |
+| `5.18.1 – 5.18.5.0.1` | **AdBreak** | Lockscreen ad-file exploit (ad-supported Kindles) |
+| Older supported FW | **WinterBreak** | USB file-copy exploit |
+| `5.18.6+` / `5.19+` / `5.20+` | **Patched** | Keep Airplane Mode ON and wait |
 
 ---
 
-## Phase 2: On-Device Jailbreak & Hotfix
+## 2. On-Device Jailbreak & Hotfix
 
-1. Open **[kindlemodding.org](https://kindlemodding.org)** on your PC/phone and follow the exact steps for your exploit (**Sanctuary**, **AdBreak**, or **WinterBreak**).
-2. **Install the Hotfix** immediately after the exploit finishes:
-   `Settings` → `Device Options` → `Update Your Kindle` (keeps your jailbreak alive across reboots).
-3. **Enable the OTA Update Blocker** from the KindleModding guide before ever turning Wi-Fi back on.
-
----
-
-## Phase 3: Install MRPI & KUAL (App Launcher)
-
-1. Download **MRPI** (MobileRead Package Installer) and **KUAL** (Kindle Unified Application Launcher) from **[kindlemodding.org](https://kindlemodding.org)**.
-2. Copy the `extensions/` and `mrpackages/` folders to your Kindle USB root.
-3. Put the KUAL `.bin` file inside `mrpackages/`.
-4. Safely eject your Kindle, tap the **Kindle Search Bar**, type:
-   ```text
-   ;log mrpi
-   ```
-   and press **Enter**. Your Kindle will install KUAL and reboot.
+1. Follow the matching exploit guide at **[kindlemodding.org](https://kindlemodding.org)** (`Sanctuary`, `AdBreak`, or `WinterBreak`).
+2. Immediately install the **Hotfix**: `Settings` → `Device Options` → `Update Your Kindle`.
+3. Enable the **OTA Update Blocker** before ever turning Wi-Fi back on.
 
 ---
 
-## Phase 4: Run the USB Auto-Stager
+## 3. Install MRPI & KUAL
 
-Plug your Kindle into your PC with a **data USB cable**, then run one of the following:
+1. Download **MRPI** and **KUAL** from **[kindlemodding.org](https://kindlemodding.org)**.
+2. Copy `extensions/` and `mrpackages/` to your Kindle USB root, and place the KUAL `.bin` inside `mrpackages/`.
+3. Eject Kindle, tap the **Kindle Search Bar**, type `;log mrpi`, and press **Enter**.
 
-- **Windows (`.exe` — Easiest):**
-  Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)**. It waits for your Kindle, downloads the latest **KOReader**, and installs `template/index.html` into `documents/custom-app/index.html`.
-- **Windows (PowerShell):**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File .\setup.ps1
-  ```
-- **macOS / Linux:**
-  ```bash
-  chmod +x setup.sh && ./setup.sh
-  ```
+---
 
-### Kindle USB Drive Structure (After Setup)
-On your PC, your Kindle mounts as a drive. On the Kindle itself, that exact same folder is `/mnt/us/`:
+## 4. Run the USB Auto-Stager
+
+Plug your Kindle into your PC with a **data USB cable**:
+
+| Platform | Command / Download |
+| :--- | :--- |
+| **Windows (`.exe`)** | Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)** |
+| **Windows (PowerShell)** | `powershell -ExecutionPolicy Bypass -File .\setup.ps1` |
+| **macOS / Linux** | `chmod +x setup.sh && ./setup.sh` |
+
+**What it automates over USB:**
+- Auto-detects your mounted Kindle drive (`documents/` + `system/`)
+- Downloads & extracts the latest **KOReader** Kindle build without touching your books
+- Installs the blank e-ink starter [`template/index.html`](template/index.html) (or your own `--app`)
+
+<details>
+<summary><strong>View Repository & Kindle Drive Structure</strong></summary>
+
 ```text
-<Kindle USB Drive>  (== /mnt/us/ on Kindle)
-├── documents/
-│   ├── <your existing books>          # Untouched
-│   └── custom-app/
-│       └── index.html                 # Starter template or your custom app
-├── extensions/                        # KUAL extensions (KOReader, etc.)
-├── koreader/                          # KOReader runtime
-├── mrpackages/                        # Used by ;log mrpi
-└── system/                            # Kindle OS system folder
+Kindle-JailBreak/                      <Kindle USB Drive>  (== /mnt/us/ on Kindle)
+├── AGENTS.md                          ├── documents/
+├── README.md                          │   ├── <your existing books>   # Untouched
+├── LICENSE                            │   └── custom-app/
+├── setup.ps1                          │       └── index.html          # Your e-ink app
+├── setup.sh                           ├── extensions/                 # KUAL extensions
+├── src/KindleSetup.cs                 ├── koreader/                   # KOReader runtime
+└── template/index.html                └── system/                     # Kindle OS
 ```
 
+</details>
+
 ---
 
-## Phase 5: Launch Your App on Kindle
+## 5. Launch Your App on Kindle
 
-Kindle's book library does **not** list `.html` files. To open your local e-ink app:
-1. Open the Kindle **Web Browser** (Experimental Browser / Silk).
-2. Type this exact local URL into the address bar:
+Kindle's book library hides `.html` files. To open your local e-ink app:
+
+1. Open the Kindle **Web Browser** (Silk / Experimental Browser).
+2. Navigate to:
    ```text
    file:///mnt/us/documents/custom-app/index.html
    ```
-3. **Bookmark it** inside the browser so it opens in 1 tap next time.
-4. For reading books/PDFs/manga, open **KUAL** from your library → tap **KOReader**.
+3. **Bookmark it** for 1-tap access.
+4. For books, PDFs, and manga, open **KUAL → KOReader**.
 
 ---
 
-## Phase 6: Build & Link Your Own Custom E-Ink App
+## 6. Build & Link Your Own E-Ink App
 
-This repo ships a neutral [`template/index.html`](template/index.html) starter — **not** a locked-in personal dashboard — so you can build anything (Pomodoro timer, weather station, habit tracker, API status monitor, notes board).
+This repo ships a neutral [`template/index.html`](template/index.html) starter — **not** a locked-in personal dashboard — so you can build your own Pomodoro timer, habit tracker, weather display, or API monitor.
 
-1. **Copy & edit [`template/index.html`](template/index.html)** (or tell an AI agent: *"Read `AGENTS.md` and build me a custom e-ink Pomodoro + habit tracker `index.html`"*).
-2. **Follow E-Ink rules:** pure `#000000` / `#ffffff` contrast, zero CSS animations, and `>= 60000ms` refresh intervals to avoid ghosting.
-3. **Deploy your custom app over USB in one command:**
-   ```powershell
-   # Windows (.exe)
-   .\kindle-setup.exe --app .\my-app\index.html --skip-koreader
+- **E-Ink Rules:** pure `#000000` / `#ffffff` contrast, zero CSS animations, `>= 60000ms` refresh intervals.
+- **Deploy over USB in one command:**
 
-   # Windows (PowerShell)
-   .\setup.ps1 -AppPath .\my-app\index.html -SkipKOReader
+```powershell
+# Windows (.exe)
+.\kindle-setup.exe --app .\my-app\index.html --skip-koreader
 
-   # macOS / Linux
-   ./setup.sh --skip-koreader ./my-app/index.html
-   ```
+# Windows (PowerShell)
+.\setup.ps1 -AppPath .\my-app\index.html -SkipKOReader
 
----
-
-## Troubleshooting
-
-- **PC doesn't detect Kindle:** You are using a charge-only USB cable. Swap to a **data cable** and unlock the Kindle screen.
-- **`;log mrpi` does nothing:** Make sure `mrpackages/` has the `.bin` file and `extensions/MRInstaller` is in `extensions/`.
-- **KUAL book missing after `;log mrpi`:** Wait 1–2 minutes for reboot, or check your firmware is supported by KUAL (Coplate/booklet version).
-- **Browser shows "Page not found":** Check exact spelling: `file:///mnt/us/documents/custom-app/index.html` (three slashes after `file:`).
+# macOS / Linux
+./setup.sh --skip-koreader ./my-app/index.html
+```
 
 ---
 
-## Credits
-Maintained by **Daksh** ([@uideasofficial](https://www.instagram.com/uideasofficial/)). Exploits, hotfixes, KUAL, MRPI, and KOReader are built by the open-source Kindle modding community ([kindlemodding.org](https://kindlemodding.org), [koreader.rocks](https://koreader.rocks)).
+<details>
+<summary><strong>Troubleshooting FAQ</strong></summary>
+
+- **PC doesn't detect Kindle:** Swap to a **data USB cable** (not charge-only) and unlock the Kindle screen.
+- **`;log mrpi` does nothing:** Verify `mrpackages/` contains the `.bin` file and `extensions/MRInstaller` exists.
+- **KUAL missing after `;log mrpi`:** Wait 1–2 minutes for reboot, or verify you used the Coplate/booklet KUAL build for your firmware.
+- **Browser shows "Page not found":** Check exact URL: `file:///mnt/us/documents/custom-app/index.html` (three slashes after `file:`).
+
+</details>
+
+---
+
+<div align="center">
+Maintained by <a href="https://www.instagram.com/uideasofficial/"><strong>Daksh (@uideasofficial)</strong></a> · Community tools by <a href="https://kindlemodding.org">kindlemodding.org</a> & <a href="https://koreader.rocks">koreader.rocks</a>
+</div>
