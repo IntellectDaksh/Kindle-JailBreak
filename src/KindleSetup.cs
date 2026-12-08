@@ -10,7 +10,7 @@ namespace KindleSetup
     class Program
     {
         private const string KoreaderApi = "https://api.github.com/repos/koreader/koreader/releases/latest";
-        private const string TemplateRawUrl = "https://raw.githubusercontent.com/IntellectDaksh/Kindle---JailBreak/main/template/index.html";
+        private const string TemplateRawUrl = "https://raw.githubusercontent.com/IntellectDaksh/Kindle-JailBreak/main/template/index.html";
 
         static int Main(string[] args)
         {
