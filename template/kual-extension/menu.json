@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "name": "My Custom App",
+      "priority": 1,
+      "items": [
+        {
+          "name": "Run Custom Script",
+          "action": "/mnt/us/extensions/custom-app/launch.sh"
+        }
+      ]
+    }
+  ]
+}

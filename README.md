@@ -116,7 +116,11 @@ Kindle's book library hides `.html` files. To open your local e-ink app:
 
 ## 6. Build & Link Your Own E-Ink App
 
-This repo ships a neutral [`template/index.html`](template/index.html) starter — **not** a locked-in personal dashboard — so you can build your own Pomodoro timer, habit tracker, weather display, or API monitor.
+This repo ships 3 neutral starters in `template/` — **not** a locked-in personal dashboard — so you can build anything (Pomodoro timer, habit tracker, weather display, API monitor):
+
+- **Browser HTML (`template/index.html`)** — easiest, zero compile, opens via `file:///mnt/us/documents/custom-app/index.html`
+- **KUAL Extension (`template/kual-extension/menu.json`)** — run native shell scripts from KUAL
+- **KOReader Plugin (`template/koreader-plugin/main.lua`)** — native Lua UI inside KOReader
 
 - **E-Ink Rules:** pure `#000000` / `#ffffff` contrast, zero CSS animations, `>= 60000ms` refresh intervals.
 - **Deploy over USB in one command:**
