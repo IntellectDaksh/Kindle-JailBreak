@@ -2,12 +2,12 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20%7C%20Linux-black.svg)
-![Release](https://img.shields.io/github/v/release/IntellectDaksh/Kindle---JailBreak?color=black)
+![Release](https://img.shields.io/github/v/release/IntellectDaksh/Kindle-JailBreak?color=black)
 
 Complete guide + USB auto-stager to unlock your Kindle, install **KOReader**, and run your own **zero-glare e-ink web app / desk dashboard**.
 
 ### ⬇️ Download Windows Auto-Stager (`.exe`)
-**[Download `kindle-setup.exe` (Latest Release)](https://github.com/IntellectDaksh/Kindle---JailBreak/releases/latest/download/kindle-setup.exe)**
+**[Download `kindle-setup.exe` (Latest Release)](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)**
 
 > **Using an AI Agent?** Point your agent to [`AGENTS.md`](AGENTS.md) — it contains the full self-contained spec, exact `/mnt/us/` paths, firmware matrix, and build commands with **zero web search required**.
 
@@ -79,7 +79,7 @@ Complete guide + USB auto-stager to unlock your Kindle, install **KOReader**, an
 Plug your Kindle into your PC with a **data USB cable**, then run one of the following:
 
 - **Windows (`.exe` — Easiest):**
-  Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/Kindle---JailBreak/releases/latest/download/kindle-setup.exe)**. It waits for your Kindle, downloads the latest **KOReader**, and installs `template/index.html` into `documents/custom-app/index.html`.
+  Run **[`kindle-setup.exe`](https://github.com/IntellectDaksh/Kindle-JailBreak/releases/latest/download/kindle-setup.exe)**. It waits for your Kindle, downloads the latest **KOReader**, and installs `template/index.html` into `documents/custom-app/index.html`.
 - **Windows (PowerShell):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\setup.ps1
